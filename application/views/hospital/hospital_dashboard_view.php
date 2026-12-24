@@ -1,0 +1,267 @@
+<div class="page-content">
+<header class="page-content-header">
+  <div class="tbl">
+    <div class="tbl-row">
+      <div class="tbl-cell col-lg-6">
+        <h4>Hospital Order #<?php echo $main_order[0]['id']; ?></h4>
+        <span class="label label-primary"><?php echo $main_order[0]['order_status']; ?></span> </div>
+    </div>
+  </div>
+</header>
+<div class="container-fluid">
+  <section class="card card-blue-fill">
+  <header class="card-header">
+  <div class="col-lg-8"> Order Details </div>
+  <div class="col-lg-4">
+    <div class="right">
+      Order Date: <?php echo date("d-m-Y H:i:s", strtotime($main_order[0]['order_created_datetime'])); ?>
+      <form method="" action="">
+        <input type="hidden" name="order_id" id="order_id" value="<?php echo $main_order[0]['id']; ?>">
+        <input type="hidden" name="hospital_id" id="hospital_id" value="<?php echo $main_order[0]['hospital_id']; ?>">
+        <input type="hidden" name="ward_id" id="ward_id" value="<?php echo $main_order[0]['ward_id']; ?>">
+      </form>
+    </div>
+    </header>
+    <div class="card-block">
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="form-group alert alert-info alert-border-left "> <strong>Hospital:</strong>
+            <?php foreach ($hospital_id as $key => $hospital) { ?>
+            <?php if($main_order[0]['hospital_id']==$hospital['id']){ echo $hospital['hospital_name']." (".$hospital['sort_name'].")";} ?>
+            <?php } ?>
+          </div>
+        </div>
+    
+        <div class="col-lg-4"  id="ward">
+          <div class="form-group alert alert-info alert-border-left "> <strong>Ward:</strong>
+            <?php foreach ($ward_data as $key => $ward) { ?>
+            <?php if($main_order[0]['ward_id']==$ward['id']){ echo $ward['hospital_ward_name']." (".$ward['sort_name'].")";} ?>
+            <?php } ?>
+          </div>
+        </div>
+       
+        <div class="col-lg-4">
+          <div class="form-group alert alert-info alert-border-left "> <strong>Bed:</strong>
+            <?php echo $main_order[0]['bed_name']; ?>
+          </div>
+        </div>
+        </div>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="form-group alert alert-info alert-border-left "> <strong>Patient Name:</strong> <?php echo $main_order[0]['p_firstname']; ?>&nbsp;<?php echo $main_order[0]['p_lastname']; ?> </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="form-group alert alert-info alert-border-left "> <strong>MRN:</strong> <?php echo $main_order[0]['p_contactno'] ?> </div>
+        </div>
+      </div>
+      <div class="row">
+        
+        <div class="col-lg-6">
+          <div class="form-group alert alert-aquamarine alert-border-left "> <strong>Order By:</strong> 
+            <?php echo $main_order[0]['user_type_name'] ?> 
+          </div>
+        </div>
+        <?php if($main_order[0]['order_deliver_datetime'] != ""){  ?>
+        <div class="col-lg-6">
+          <div class="form-group alert alert-aquamarine alert-border-left "> <strong>Rent Start Date:</strong> 
+              <?php echo date("d-m-Y H:i:s", strtotime($main_order[0]['order_deliver_datetime'])); ?>  </div>
+        </div>
+        <?php } ?>
+        </div>
+        <div class="row">
+        <?php if($main_order[0]['driver_id'] != "0"){  ?>
+        <div class="col-lg-4">
+          <div class="form-group alert alert-aquamarine alert-border-left "> <strong>Deliver By:</strong> 
+            <?php echo $main_order[0]['Driver_Name'] ?> </div>
+        </div>
+        <?php } ?>
+        <?php if($main_order[0]['order_pickup_datetime'] != ""){  ?>
+        <div class="col-lg-4">
+          <div class="form-group alert alert-aquamarine alert-border-left "> <strong>Rent Completed Date:</strong> <br />
+            <?php echo date("d-m-Y H:i:s", strtotime($main_order[0]['order_pickup_datetime'])); ?> </div>
+        </div>
+        <?php } ?>
+        <?php if($main_order[0]['pickup_driver_id'] != "0"){  ?>
+        <div class="col-lg-4">
+          <div class="form-group alert alert-aquamarine alert-border-left "> <strong>Pickup By:</strong> <br />
+            <?php echo $main_order[0]['pickup_driver_id'] ?> </div>
+        </div>
+        <?php } ?>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="alert alert-warning alert-border-left   fade in" role="alert"> <strong>Remarks:</strong> <?php echo $main_order[0]['remarks']; ?> </div>
+        </div>
+      </div>
+      <div class="row"> </div>
+    </div>
+    </section>
+    <section class="card card-blue-fill">
+      <header class="card-header"> Order Items </header>
+      <div class="card-block">
+        <div class="row">
+          <div id="product_data">
+            <div class="col-lg-12 table-responsive">
+              <table id="product_table_order" class="table table-bordered table-hover"  data-mobile-responsive="true">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Product Name & Barcode</th>
+                    <th style="text-align:right">Unit Rate</th>
+                    <th style="text-align:center">Quantity</th>
+                    <th style="text-align:right">Subtotal</span></th>
+                  </tr>
+                </thead>
+                <tbody id="data">
+                  <?php 
+              $key=0;
+        $r=1;
+              foreach ($order_item as $order_item_row) 
+              {
+                $qty=$order_item_row['order_qty'];
+                $rent_cost=$order_item_row['order_rent']; 
+                $rate=$rent_cost/$qty;
+                $key++;
+        @$total_qty=$total_qty+$qty;
+                @$total_rate=$total_rate+$rent_cost;
+                $this->db->where('id', $order_item_row['product_id']);
+                $query=$this->db->get("products");
+                $product_data=$query->result_array();
+               ?>
+                  <tr id="product_item_<?php echo $order_item_row['product_id']; ?>">
+                    <td  style="text-align:center; width:40px; vertical-align:middle;"><?php echo $r; ?></td>
+                    <td>
+                    <?php echo $product_data[0]['product_name']; ?><br />
+                    <?php 
+                      $data_product_item = array();
+                      $product_item_id=$order_item_row['product_item_id'];
+                      $p_item_id=json_decode($product_item_id);
+
+                      if($p_item_id!="")
+                      {
+                        foreach ($p_item_id as $key => $PII) 
+                        {
+                          $data_product_item[] = $PII;
+                        }
+
+                        $Final_data=array();
+                      
+                        foreach ($data_product_item as $key => $PIIF) 
+                        {
+                          foreach ($data_prd_avail as $keys => $values) 
+                          {
+                            if($PIIF==$values['id'])
+                            {
+                              $Final_data[]=$values['product_barcode'];
+                            }
+                          }
+                        }
+                      
+                        foreach ($Final_data as $value) 
+                        {
+                          if (!empty($value)) 
+                          {
+                        ?>
+                          <span class="label label-success"><?php print_r($value); ?></span>
+                        <?php
+                        }
+                        }
+                      }
+                    ?>
+                    <?php 
+                      $data_product_item = array();
+                      $product_item_id=$order_item_row['faulty_product_item_id'];
+                      $p_item_id=json_decode($product_item_id);
+
+                      if($p_item_id!="")
+                      {
+                        foreach ($p_item_id as $key => $PII) 
+                        {
+                          $data_product_item[] = $PII;
+                        }
+
+                        $Final_data=array();
+                      
+                        foreach ($data_product_item as $key => $PIIF) 
+                        {
+                          foreach ($data_prd_flty as $keys => $values) 
+                          {
+                            if($PIIF==$values['id'])
+                            {
+                              $Final_data[]=$values['product_barcode'];
+                            }
+                          }
+                        }
+                      
+                        foreach ($Final_data as $value) 
+                        {
+                        ?>
+                        
+                        <span class="label label-warning "><?php print_r($value); ?></span>
+                         
+                        <?php
+                        }
+                      }
+                    ?>
+                  </td>
+                    <td style="text-align:right; width:120px; padding-right:10px;">$ <?php echo sprintf ("%.2f", $rate ); ?></td>
+                    <td style="width: 100px; text-align:center; vertical-align:middle;"><?php echo $qty; ?></td>
+                    <td style="text-align:right; width:120px; padding-right:10px;">$ <?php echo sprintf ("%.2f", $rent_cost ); ?></td>
+                  </tr>
+                  <?php $r++; }
+          
+                      
+           ?>
+                </tbody>
+                <tbody id="total_item_amount">
+                <th colspan=3 style="text-align:right">Total</th>
+                <th id="qty" style="text-align:center"><?php echo $total_qty; ?></th>
+                  <th id="total" style="text-align:right">$ <?php echo sprintf ("%.2f",$total_rate); ?></th>
+                    </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!--.container-fluid--> 
+</div>
+<!--.page-content-->
+<?php $this->load->view('layout/admin_js.php'); ?>
+<script>
+  // order_deliver_datetime start
+  var order_deliver_date_time=new Date('<?php echo $main_order[0]['order_deliver_datetime']; ?>');
+  var deliver_newDate = new Date(order_deliver_date_time.getTime()+order_deliver_date_time.getTimezoneOffset()*60*1000);
+  var offset = order_deliver_date_time.getTimezoneOffset() / 60;
+  var hours = order_deliver_date_time.getHours()+1;
+
+  deliver_newDate.setHours(hours - offset);
+  var actual_deliver_date_time=moment(deliver_newDate).format('Y-MM-DD hh:mm:ss');
+  $("#order_deliver_datetime").val(actual_deliver_date_time);
+  // order_deliver_datetime end
+
+   // order_deliver_datetime start
+  var order_pickup_date_time=new Date('<?php echo $main_order[0]['order_pickup_datetime']; ?>');
+  var pickup_newDate = new Date(order_pickup_date_time.getTime()+order_pickup_date_time.getTimezoneOffset()*60*1000);
+  var offset = order_pickup_date_time.getTimezoneOffset() / 60;
+  var hours = order_pickup_date_time.getHours()+1;
+
+  pickup_newDate.setHours(hours - offset);
+  var actual_pickup_date_time=moment(pickup_newDate).format('Y-MM-DD hh:mm:ss');
+  $("#order_pickup_datetime").val(actual_pickup_date_time);
+  // order_deliver_datetime end
+
+ // order_created_datetime start
+  var order_created_date_time=new Date('<?php echo $main_order[0]['order_created_datetime']; ?>');
+  var created_newDate = new Date(order_created_date_time.getTime()+order_created_date_time.getTimezoneOffset()*60*1000);
+  var offset = order_created_date_time.getTimezoneOffset() / 60;
+  var hours = order_created_date_time.getHours()+1;
+
+  created_newDate.setHours(hours - offset);
+  var actual_created_date_time=moment(created_newDate).format('Y-MM-DD hh:mm:ss');
+  $("#order_created_datetime").val(actual_created_date_time);
+ // order_created_datetime end
+  </script>
+</body>
+</html>
