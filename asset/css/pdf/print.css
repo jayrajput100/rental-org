@@ -1,0 +1,152 @@
+@charset "utf-8";
+/* CSS Document */
+/* hind-vadodara-regular - gujarati */
+@font-face {
+ font-family: 'hindvadodara';
+ font-style: normal;
+ src: url('../fonts/Nextway_Gujarati_Regular.ttf'); /* IE9 Compat Modes */
+/* Legacy iOS */
+}
+.row {
+	margin-left:-15px;
+	margin-right:-15px
+}
+.row::after {
+content:"";
+display:table;
+clear:both
+}
+.col-lg-1, .col-lg-10, .col-lg-11, .col-lg-12, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-md-1, .col-md-10, .col-md-11, .col-md-12, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-xl-1, .col-xl-10, .col-xl-11, .col-xl-12, .col-xl-2, .col-xl-3, .col-xl-4, .col-xl-5, .col-xl-6, .col-xl-7, .col-xl-8, .col-xl-9, .col-xs-1, .col-xs-10, .col-xs-11, .col-xs-12, .col-xs-2, .col-xs-3, .col-xs-4, .col-xs-5, .col-xs-6, .col-xs-7, .col-xs-8, .col-xs-9 {
+	position:relative;
+	min-height:1px;
+	padding-right:5px;
+	padding-left:5px
+}
+ @media print {}
+ @media (min-width:300px) {}
+.print-simple-sm {
+	border:1px solid #d8e2e7;
+	background:#fff;
+-webkit-border-radius:.25rem;
+border-radius:.25rem;
+	text-align:center
+}
+.print-simple-sm .print-simple-sm-statistic {
+	line-height:1;
+	padding:5px;
+}
+.print-simple-sm .print-simple-sm-statistic .number {
+	font-weight:600;
+	font-size:1.5rem;
+	margin:0 0 6px
+}
+.print-simple-sm .print-simple-sm-statistic .caption {
+font-size:13px;
+	font-weight:600;
+	text-transform:uppercase
+}
+.print-simple-sm .print-simple-sm-bottom {
+	border-top:solid 1px #d8e2e7;
+	background:#f6f8fa;
+	font-weight:600;
+	font-size:13px;
+	line-height:normal;
+	-webkit-border-radius:0 0 3px 3px;
+	border-radius:0 0 3px 3px
+}
+page {
+	background: white;
+	display: block;
+	margin: 0 auto;
+	margin-bottom: 0.5cm;
+	font-family: Arial, sans-serif;
+}
+page[size="A4-L"] {
+	width: 296mm;
+	height: 210mm;
+	font-family:  Arial, sans-serif;
+}
+page[size="A4"][layout="portrait"] {
+	width: 210mm;
+	height: 296mm;
+	font-family: "hindvadodara", Arial, sans-serif;
+	border: 1.2px dashed black;
+	padding:5px;
+}
+page[size="A5"] {
+	width: 140mm;
+	height: 195mm;
+	font-family: "hindvadodara", Arial, sans-serif;
+	border: 1.2px dashed black;
+	padding: 10px;
+}
+page[size="A5"] > .table thead th {
+	padding:0.3rem !important;
+}
+page[size="A5"] > .table td {
+	padding:0.3rem !important;
+}
+page[size="A5"][layout="portrait"] {
+	width: 140mm;
+	height: 195mm;
+	font-family: "hindvadodara", Arial, sans-serif;
+	padding: 30px;
+	border: 1.2px dashed black;
+}
+ @media print {
+body, page {
+	margin: 0;
+	box-shadow: 0;
+	background: white;
+	font-family: "hindvadodara", Arial, sans-serif;
+}
+}
+#heading {
+	font-size:2.0em;
+	font-family: "hindvadodara", Arial, sans-serif;
+}
+#border {
+}
+div {
+	display: block;
+}
+.printtable {
+	border-collapse: collapse;
+	border-spacing: 0;
+	min-width: 350px;
+	margin-bottom: 2px;
+}
+.printtable th, .printtable td {
+	
+	border:1px solid #d8e2e7;
+	padding: 5px;
+	
+}
+
+
+
+
+
+
+
+.printtable th {
+	background:#f6f8fa;
+	text-align: left;
+}
+
+/* top-left border-radius */
+   .printtable tr:first-child th:first-child, .printtable tr:first-child td:first-child  {
+	border-top-left-radius: 6px;
+}
+/* top-right border-radius */
+   .printtable tr:first-child th:last-child,.printtable tr:first-child td:last-child {
+	border-top-right-radius: 6px;
+}
+/* bottom-left border-radius */
+   .printtable tr:last-child td:first-child, .printtable tr:last-child th:first-child {
+	border-bottom-left-radius: 6px;
+}
+/* bottom-right border-radius */
+    .printtable tr:last-child td:last-child, .printtable tr:last-child th:last-child {
+	border-bottom-right-radius: 6px;
+}
