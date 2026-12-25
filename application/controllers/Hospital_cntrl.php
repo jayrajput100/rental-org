@@ -1728,7 +1728,7 @@ public function Load_Hospital_Manage_Ward_LHMW()
       //-----End Here Hospital Admin Detail Add Array----------------------
       
       //---start For Decode Password-------------------------------------------
-      //$key='jkli123';
+      //$key='REDACTED';
       //$password = $this->encrypt->decode($this->input->post('txt_password'),$key);
       //---start For Decode Password-------------------------------------------    
     }
